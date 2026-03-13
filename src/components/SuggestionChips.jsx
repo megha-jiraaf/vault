@@ -1,8 +1,8 @@
 const SUGGESTIONS = [
-  'What is the NCD issuer onboarding process?',
-  'How does investor KYC work for NRIs?',
-  "What are Jiraaf's leave policies?",
-  'Who do I contact for customer payment issues?',
+  'What are the KYC steps required before an investor can invest?',
+  'What is an RA report and where does it appear on the platform?',
+  'How many Privilege, Sick, and Casual leave days do employees get?',
+  'Which public holidays are optional in 2025?',
 ]
 
 export default function SuggestionChips({ onSelect }) {

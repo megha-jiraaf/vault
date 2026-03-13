@@ -1,4 +1,4 @@
-# Vault — Demo Script (2–3 mins)
+I# Vault — Demo Script (2–3 mins)
 
 ---
 
@@ -18,7 +18,7 @@ You can add your own documents anytime by clicking **'+ Add Document'** — it s
 
 ## Asking a Question (45 sec)
 
-"Let's ask something. I'll type — *'What are the KYC requirements for NRI investors?'*
+"Let's ask something. I'll type — _'What are the KYC requirements for NRI investors?'_
 
 You'll see Vault thinking… and within seconds it responds with a clear, structured answer pulled directly from the KYC document. Notice the **gold source chip** at the bottom — it tells you exactly which document the answer came from. On the right, the relevant document lights up under **Relevant Sources**."
 
@@ -26,7 +26,7 @@ You'll see Vault thinking… and within seconds it responds with a clear, struct
 
 ## When Vault Doesn't Know (30 sec)
 
-"Now let's ask something outside the knowledge base — *'What is the current RBI repo rate?'*
+"Now let's ask something outside the knowledge base — _'What is the current RBI repo rate?'_
 
 Vault is honest — it says it couldn't find this in Jiraaf's knowledge base. It gives you two options: **Search the Web** to get an answer from Gemini's general knowledge, or reach out to the right team directly. We have quick-contact buttons for HR, Product & Tech, IFA, and Finance — clicking any of them opens an email draft to that team."
 

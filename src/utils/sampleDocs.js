@@ -1,616 +1,701 @@
 export const sampleDocs = [
   {
     id: 'sample-1',
-    title: 'NCD Issuer Onboarding SOP',
-    type: 'SOP',
-    filename: 'ncd-issuer-onboarding-sop.md',
-    uploadedAt: '2024-01-15T09:00:00.000Z',
-    preview: 'End-to-end standard operating procedure for onboarding NCD issuers onto the Jiraaf platform.',
-    content: `# NCD Issuer Onboarding SOP
+    title: 'Investment Flow on Jiraaf',
+    type: 'Process Guide',
+    filename: 'investment-flow-jiraaf.md',
+    uploadedAt: '2024-03-01T09:00:00.000Z',
+    preview: 'Step-by-step investment flow on Jiraaf — from opportunity listing to payment and RFQ with NSE.',
+    content: `# Investment Flow on Jiraaf
 
-## Overview
-This document outlines the end-to-end standard operating procedure for onboarding Non-Convertible Debenture (NCD) issuers onto the Jiraaf platform. Total timeline: **30 business days**.
+## Step 1: Opportunity Listing
+- Investor browses available opportunities on the platform.
 
----
+## Step 2: Opportunity Details
+- Selecting an opportunity displays all details: yield, tenure, pricing details, minimum investment units, units availability, and supporting documents.
+- Investor selects the number of units and clicks **Invest Now**.
 
-## Stage 1: Initial Inquiry & NDA (Day 1–2)
+## Step 3: Investment Overview
+- Next page shows the investment overview and order sheet.
+- Investor must accept the terms and conditions before proceeding.
 
-**Objective:** Establish initial contact, assess issuer fit, and execute NDA.
+## Step 4: Payment Selection
+- Investor is taken to the payment selection page.
+- Payment gateway: **Cashfree** is integrated.
+- Supported payment methods:
+  - **UPI** — available only for investments less than ₹2 lakhs.
+  - **Net Banking** — a limited set of banks supported by Cashfree is shown.
+- Investor selects their bank name and account; the Cashfree SDK opens for payment.
 
-**Steps:**
-1. BD team receives inquiry via email/referral
-2. Initial screening call scheduled within 24 hours
-3. Mutual NDA executed (template available in Legal Shared Drive)
-4. Issuer added to CRM with status: "Inquiry"
+## Step 5: Post-Payment — RFQ with NSE
+- On successful payment, an **RFQ (Request for Quote) is raised with NSE**.
 
-**Documents Required:**
-- Signed NDA (both parties)
-- Issuer introductory deck (if available)
-
-**Responsible:** BD Team Lead
-
----
-
-## Stage 2: Document Submission (Day 3–7)
-
-**Objective:** Collect all required documentation for due diligence.
-
-**Documents Required from Issuer:**
-1. Certificate of Incorporation
-2. Memorandum & Articles of Association (MOA/AOA)
-3. Audited financials for last 3 years
-4. Latest Board Resolution authorizing NCD issuance
-5. Credit Rating Report (CRISIL/ICRA/CARE/India Ratings)
-6. Draft Information Memorandum (IM)
-7. SEBI filing draft
-8. List of existing borrowings and security details
-9. Promoter KYC documents (PAN, Aadhaar, passport)
-10. Company PAN card
-11. GST registration certificate
-12. Bank statements for last 12 months
-
-**Cure Period:** If any documents are missing at submission, a **3-day cure period** is granted. If documents are not submitted within the cure period, the onboarding process is **paused** and the issuer is notified formally.
-
-**Responsible:** Compliance Team + BD Team
-
----
-
-## Stage 3: Due Diligence & Legal Review (Day 8–15)
-
-**Objective:** Complete financial, legal, and compliance due diligence.
-
-**Activities:**
-- Financial due diligence by Finance team
-- Legal review of MOA/AOA and existing borrowings by Legal team
-- Compliance check against SEBI regulations
-- Risk assessment by Risk team
-- Background verification of promoters
-- Review of credit rating report
-
-**Escalation:** Any red flags (ongoing litigation, poor credit history, regulatory issues) to be escalated to CXO within 24 hours.
-
-**Output:** Due Diligence Report with Approval/Reject/Conditional Approval recommendation
-
-**Responsible:** Legal + Compliance + Risk teams
-
----
-
-## Stage 4: SEBI Filing & Approval (Day 16–25)
-
-**Objective:** Complete SEBI filing and obtain necessary approvals.
-
-**Activities:**
-1. Finalize Information Memorandum with issuer
-2. File with SEBI via intermediary
-3. SEBI review period (typically 5–7 working days)
-4. Respond to SEBI queries (if any)
-5. Obtain final SEBI acknowledgment
-6. Stock exchange listing application (NSE/BSE as applicable)
-
-**Notes:**
-- SEBI processing time not within Jiraaf's control; timeline may extend
-- Issuer must not make any public announcements during this period
-
-**Responsible:** Legal Team + SEBI-registered intermediary
-
----
-
-## Stage 5: Listing & Go-Live (Day 26–30)
-
-**Objective:** Activate the NCD on the Jiraaf platform for investor subscriptions.
-
-**Activities:**
-1. Final product review by Product team
-2. Interest rate and coupon schedule finalized
-3. NCD listed on Jiraaf platform (draft state)
-4. QA testing of payment and allotment flows
-5. Issuer approval of live listing details
-6. Platform go-live
-
-**Post Go-Live:**
-- Investor communications drafted by Marketing
-- Jiraaf deal page published
-- RM team briefed on deal highlights
-
-**Responsible:** Product + Tech + Marketing teams
-
----
-
-## Timeline Summary
-
-| Stage | Days | Key Output |
-|-------|------|-----------|
-| Stage 1: Inquiry & NDA | Day 1–2 | Signed NDA |
-| Stage 2: Document Submission | Day 3–7 | Complete document package |
-| Stage 3: Due Diligence | Day 8–15 | Due Diligence Report |
-| Stage 4: SEBI Filing | Day 16–25 | SEBI acknowledgment |
-| Stage 5: Go-Live | Day 26–30 | Live NCD listing |
-
-**Total: 30 business days (end-to-end)**
-
----
-
-## Contact & Escalation
-
-- Primary: BD Team Lead (bd@jiraaf.com)
-- Compliance queries: compliance@jiraaf.com
-- Legal queries: legal@jiraaf.com
-- CXO escalation: escalations@jiraaf.com
+## Step 6: Status Page
+- After payment, a status page is shown with one of the following statuses:
+  - **Success**
+  - **Payment In Progress**
+  - **Payment Failed**
 `,
   },
   {
     id: 'sample-2',
-    title: 'Investor KYC Flow — altGraaf & Jiraaf',
-    type: 'Process Guide',
-    filename: 'investor-kyc-flow.md',
-    uploadedAt: '2024-01-20T10:30:00.000Z',
-    preview: 'Complete KYC process guide for individual, HNI, and NRI investors across altGraaf and Jiraaf platforms.',
-    content: `# Investor KYC Flow — altGraaf & Jiraaf
+    title: 'KYC & Compliance Flow - Detailed QA Guide',
+    type: 'QA Guide',
+    filename: 'kyc-compliance-flow.md',
+    uploadedAt: '2025-12-01T09:00:00.000Z',
+    preview: 'Detailed KYC and compliance flow covering registration, NSE KYC, KRA registration, e-signing, AML checks, and data retention.',
+    content: `# KYC & Compliance Flow - Detailed QA Guide
 
-## Overview
-This document describes the Know Your Customer (KYC) process for all investor types on the Jiraaf and altGraaf platforms.
+## Flow Overview
 
----
-
-## 1. Standard Individual KYC
-
-**Applicable to:** Resident Indian individuals with investment amount ≤ ₹50 lakhs
-
-**Documents Required:**
-- PAN card (mandatory)
-- Aadhaar card (mandatory)
-- Recent passport-size photograph / selfie
-- Bank account details (cancelled cheque or bank statement)
-
-**Process:**
-1. Investor initiates KYC on platform
-2. PAN verification via NSDL/CDSL API (real-time)
-3. Aadhaar verification via DigiLocker (preferred) or manual upload
-4. Selfie captured via camera (liveness check)
-5. KYC documents submitted for review
-6. Processing time: **24–48 hours**
-7. KYC approval notification via email + SMS
-
-**Platform Differences:**
-- **altGraaf:** DigiLocker integration available; fully digital KYC
-- **Jiraaf:** DigiLocker also available for amounts ≤ ₹50 lakhs
+The KYC (Know Your Customer) and compliance flow ensures that all investors meet regulatory requirements before and during their investment journey. This is critical for regulatory compliance and risk management.
 
 ---
 
-## 2. HNI (High Net-Worth Individual) KYC
+## KYC Flow Architecture
 
-**Applicable to:** Investors with investment amount > ₹50 lakhs (Jiraaf only)
+### Overview
 
-**Additional Documents Required (over Standard KYC):**
-- Last 6 months' bank statement
-- Net worth certificate from CA (not older than 6 months)
-- Income Tax Return for last 2 years
-
-**Process:**
-1. Standard KYC documents submitted digitally
-2. Additional HNI documents uploaded
-3. Dedicated Relationship Manager assigned
-4. Manual review by Compliance team
-5. Processing time: **3–5 business days**
-6. KYC approval with HNI tier designation
-
-**Platform Differences:**
-- **altGraaf:** No HNI threshold; all KYC is digital regardless of amount
-- **Jiraaf:** Amounts > ₹50 lakhs require physical KYC (documents couriered or verified in-person)
-
----
-
-## 3. NRI KYC
-
-**Applicable to:** Non-Resident Indians, OCIs, and PIOs
-
-**Documents Required:**
-- Valid Indian Passport
-- OCI/PIO card (if applicable)
-- Foreign bank account statement (last 3 months)
-- NRE/NRO bank account details in India
-- FEMA declaration (self-attested)
-- Address proof in country of residence
-- Overseas address proof
-
-**Process:**
-1. Investor selects "NRI" category during registration
-2. Passport details submitted and verified
-3. OCI/PIO card uploaded (if applicable)
-4. FEMA declaration submitted
-5. Foreign bank statement verified
-6. NRE/NRO account linked for transactions
-7. Processing time: **3–5 business days** (may extend due to international document verification)
-
-**Special Notes:**
-- NRI investments governed by FEMA regulations
-- Only NRE/NRO accounts can be used for investment
-- Repatriation rules apply to returns
+\`\`\`
+Investor Registration
+    ↓
+Basic KYC Check
+    ├── Mandatory: PAN
+    ├── Mandatory: Mobile
+    ├── Mandatory: Email
+    └── Basic: Personal Details
+    ↓
+NSE KYC (if securities investment)
+    ├── NSDL Account Verification
+    ├── Demat Account Linking
+    └── Beneficiary Registration
+    ↓
+KRA Registration (for securities)
+    ├── CVL Provider (Traditional)
+    └── Digio Provider (Modern)
+    ↓
+Document E-Signing (if required)
+    ├── DigiO e-sign service
+    └── Document retention
+    ↓
+Final KYC Status: APPROVED
+    ↓
+Investor can invest
+\`\`\`
 
 ---
 
-## 4. Re-KYC Requirements
+## Phase 1: Onboarding & Initial Registration
 
-| Investor Type | Re-KYC Frequency | Trigger |
-|--------------|------------------|---------|
-| Standard Individual | Every 2 years | Automated reminder |
-| HNI | Every 2 years | Automated + RM reminder |
-| NRI | Annually | Automated reminder |
-| Institutional | Annually | Compliance team |
+### 1.1 User Registration
 
-**Re-KYC Process:**
-1. Investor receives reminder email 30 days before expiry
-2. Investor logs in and updates documents
-3. Review processed within same timelines as initial KYC
-4. Investment activity paused if Re-KYC not completed within 30 days of expiry
+**Entry Point**: /register or Partner onboarding
 
----
+**Validation**:
+- Email format valid
+- Mobile format valid (10 digits)
+- PAN format valid (AAAAA9999A)
+- PAN/Email/Mobile not already registered
+- User age >= 18 years
 
-## 5. KYC Rejection & Resubmission
+**Response Status**: EmailVerificationPending → Verified
 
-**Common Rejection Reasons:**
-- PAN mismatch with Aadhaar
-- Blurry/invalid document upload
-- Name mismatch across documents
-- Expired documents
-- Incomplete FEMA declaration (NRI)
+### 1.2 Email & Mobile Verification
 
-**Resubmission Process:**
-1. Investor notified with specific rejection reason
-2. Investor corrects and resubmits within 7 days
-3. Standard processing timeline restarts
-4. After 2 rejections, case escalated to KYC team (kyc@jiraaf.com)
+- OTP validity: 5 minutes
+- Max 3 failed attempts
+- Both email and mobile verification required
 
 ---
 
-## 6. Contact & Support
+## Phase 2: Basic KYC Details
 
-| Query Type | Contact |
-|-----------|---------|
-| KYC Status | kyc@jiraaf.com |
-| NRI KYC | nri-kyc@jiraaf.com |
-| Compliance queries | compliance@jiraaf.com |
-| Slack channel | #kyc-support |
+### 2.1 Personal Details
+
+**Fields collected**: firstName, lastName, middleName, dob, gender, maritalStatus, nationality, documentType (PAN/Aadhaar/Passport/License), documentNumber, occupation, annualIncome, incomeSource, politicalExposure, termsAccepted, consentProvided
+
+**Key Validations**:
+- Age >= 18 years
+- If politically exposed: pepRelation and pepDate required
+- Both termsAccepted and consentProvided must be true
+
+### 2.2 Basic Details (Risk Profile)
+
+**Fields**: isPoliticallyInvolved, investmentExperience (Beginner/Intermediate/Advanced), riskTolerance (Conservative/Moderate/Aggressive), consentProvided
+
+### 2.3 Address Details
+
+**Fields**: currentAddress (addressLine1, addressLine2, city, state, pincode, country, addressProof), permanentAddressSameAsCurrent
+
+**Validations**:
+- Pincode: 6 digits, valid Indian pincode
+- Permanent address required if not same as current
+
+### 2.4 Bank Account Details
+
+**Fields**: bankName, accountHolder, accountNumber (9–18 digits), ifscCode (11 chars: 4 letters + 0 + 6 alphanumeric), accountType (Saving/Current/NRI)
+
+**Penny Drop Verification**: A small amount (Re. 1) is sent to verify account ownership. Only one primary account allowed.
+
+---
+
+## Phase 3: NSE KYC & NSDL Verification
+
+### 3.1 Demat Account Details
+
+**Fields**: dematAccountNumber, dematType (NSDL/CDSL), dematProvider
+
+**Formats**:
+- NSDL: IN9100XX1234567890 (20 chars)
+- CDSL: 1234567890ABCDEF (16 chars)
+
+### 3.2 NSE Registration Verification
+
+**Statuses**: PendingVerification, Approved, Rejected, OnHold
+
+**Process**:
+1. Investor submits demat details
+2. System sends to NSE via API
+3. NSE verifies with NSDL/CDSL
+4. Webhook updates investor record
+
+### 3.3 Beneficiary Registration
+
+Auto-registered after NSE approval with: name, relationship (Self), PAN, bank account, IFSC.
+
+---
+
+## Phase 4: KRA Registration (for Securities)
+
+### 4.1 KRA Providers
+
+- **CVL** (Credit Information Bureau - KRA Division): Traditional, document-based, 2–5 days
+- **Digio**: Modern, digital/eKYC, same day
+
+### 4.2 CVL KRA Flow
+
+**Status Values**: INITIATED → PAN_INQUIRY → AWAIT_MODIFY_DATA → HOLD → COMPLETED / SKIPPED
+
+**Process**: PAN inquiry (2–3 days) → CVL receives PAN details → Investor confirms via email/SMS → KRA Certificate generated
+
+### 4.3 Digio KRA Flow
+
+**Status Values**: INITIATED → PAN_INQUIRY → REGISTRATION → COMPLETED / FAILED
+
+**Process**: Digio initiates PAN download → Sends verification link → Investor completes OTP/eKYC verification → KRA complete (same day)
+
+### 4.4 KRA SLA
+
+| Provider | Timeline |
+|----------|----------|
+| CVL | 2–5 days |
+| Digio | < 1 day |
+
+---
+
+## Phase 5: Document E-Signing
+
+### 5.1 E-Sign Process (via Digio)
+
+1. Documents submitted for e-signing
+2. Investor receives e-sign link via email and SMS
+3. Investor signs with OTP verification
+4. Signed document stored and downloadable
+5. KYC status moves to Approved
+
+**Document Statuses**: Pending, Signed, Rejected, Expired
+
+---
+
+## Phase 6: Final KYC Status
+
+### Overall KYC Status Values
+
+- NotInitiated
+- InProgress
+- Approved
+- Rejected
+- OnHold
+
+### Steps Tracked
+
+personalDetails → basicDetails → addressDetails → bankDetails → dematDetails → kraRegistration → esigning
+
+**KYC Validity**: 3 years from approval date
+
+**SLA for final approval**: < 1 hour after all steps complete
+
+---
+
+## KYC Nudges & Reminders
+
+**Nudge Types**:
+- Incomplete KYC
+- NSE KYC pending
+- KYC expiring (warning sent before expiry)
+- Bank account unverified
+- Demat not linked
+
+---
+
+## KYC Updates & Re-verification
+
+Investors can request updates to: mobile, address, bankDetails.
+
+Re-verification triggered:
+- Bank: Penny drop re-verification
+- Demat: NSE re-verification
+- Address: Manual verification
+
+Old KYC remains valid during update process.
+
+---
+
+## Error Scenarios & Recovery
+
+| Scenario | Error Message | Recovery |
+|----------|---------------|----------|
+| Invalid PAN | "PAN does not exist" | Verify PAN, resubmit |
+| Name Mismatch | "Name doesn't match PAN record" | Update name, resubmit |
+| Age < 18 | "Must be 18 years old" | Cannot proceed |
+| Duplicate KYC | "PAN already KYC'd by another user" | Contact support |
+| Bank Verification Failed | "Bank account verification failed" | Add alternative bank, retry |
+| NSE Rejection | "NSDL account not found" | Verify demat details, retry |
+| KRA Failure | "PAN not found in records" | Contact KRA provider, retry |
+
+---
+
+## Compliance & Regulatory Checks
+
+### AML Checks (automatic during KYC approval)
+
+Checked against:
+- PEP (Politically Exposed Persons) list
+- Sanctions list
+- OFAC list
+- RBI blacklist
+
+If flagged: account placed UnderReview, escalated to compliance team.
+
+### Regulatory Restrictions
+
+**NRI / Foreign Investors**:
+- NRI status confirmation required
+- Higher documentation
+- Investment limits may apply
+- FEMA compliance checks
+
+**Resident Indians**:
+- Standard KYC
+- TDS applicability
+- Portfolio limit checks
+
+---
+
+## Data Retention Policy
+
+| Data Type | Retention |
+|-----------|-----------|
+| Active investor personal details | Indefinitely |
+| Closed investor details | 7 years (regulatory) |
+| Bank details (inactive) | 3 years |
+| Failed bank verification | 1 year |
+| Sensitive documents | Encrypted; purged after regulatory period |
+
+### Data Protection Rights
+
+- Right to access (data export)
+- Right to be forgotten (account deletion)
+- Data portability
+- Consent management
+
+---
+
+## Performance SLA
+
+| Process | SLA |
+|---------|-----|
+| Personal details save | < 100ms |
+| Demat verification | 2–3 days (NSE) |
+| NSE KYC approval | 1–7 days |
+| KRA registration (CVL) | 2–5 days |
+| KRA registration (Digio) | < 1 day |
+| E-signing | < 1 hour |
+| Final approval | < 1 hour after all steps |
+
+---
+
+*Last Updated: December 2025*
+*Version: 1.0*
 `,
   },
   {
     id: 'sample-3',
-    title: 'Investment Flow Guide',
+    title: 'Research Analysis (RA) Papers on Jiraaf',
     type: 'Product Spec',
-    filename: 'investment-flow-guide.md',
-    uploadedAt: '2024-01-22T11:00:00.000Z',
-    preview: 'Step-by-step guide to the investor journey from browsing bonds to receiving allotment and coupon schedule.',
-    content: `# Investment Flow Guide
-
-## Overview
-This document describes the complete investor journey from browsing bonds to receiving certificates and coupon schedules on Jiraaf.
+    filename: 'ra-papers-jiraaf.md',
+    uploadedAt: '2025-12-01T10:00:00.000Z',
+    preview: 'Product spec for Research Analysis papers on Jiraaf — RA license capabilities, platform scope, admin features, and Phase 1 plan.',
+    content: `# Research Analysis (RA) Papers on Jiraaf
 
 ---
 
-## Step-by-Step Investment Flow
+## What You Can Do with an RA License
 
-### Step 1: Browse Bonds
-- Investor logs in to Jiraaf app/web
-- Browse bond listings on the Explore page
-- Filter by: asset type, yield, tenure, minimum investment
-- View deal cards: issuer name, coupon rate, credit rating, tenure
+### 1. Publish Bond Research Reports
+- Create detailed reports on bonds: issuer profile, creditworthiness, yield analysis, risk-return trade-off.
+- Give buy/hold/sell recommendations on listed bonds.
+- Suggest suitable bonds for different investor profiles (within regulatory limits).
 
-### Step 2: Select Bond
-- Click on bond card to open deal details page
-- Review: Information Memorandum, credit rating report, issuer profile
-- Check: coupon schedule, payment dates, security details
-- View: risk disclosures and investor FAQs
+### 2. Add Research-Driven Insights
+- Show risk grades, credit ratings, duration analysis, sensitivity to interest rate changes.
+- Provide comparison charts (e.g., "Bond A vs Bond B") with research-backed commentary.
 
-### Step 3: Check Eligibility
-- System checks KYC status (must be approved)
-- Checks investment limits (as per SEBI regulations)
-- Checks for any investment restrictions (NRI restrictions if applicable)
-- If not eligible: redirect to complete KYC / resolve issue
+### 3. Offer Market & Sectoral Analysis
+- Periodic insights like "Corporate bond yields are trending upward due to RBI policy…"
+- Macroeconomic outlook to help investors understand bond performance.
+- Opinions on Bonds, Sectors, and Issuers.
 
-### Step 4: Enter Investment Amount
-- Minimum investment: **₹10,000** for most bonds
-- Some bonds have higher minimums (displayed on deal page)
-- Enter amount (must be in multiples of ₹1,000 for NCDs)
-- System displays: units, yield, expected returns, payment schedule preview
-
-### Step 5: Payment
-**Available Payment Methods:**
-- UPI (instant, up to ₹2 lakhs)
-- NEFT (2–4 hours, any amount)
-- RTGS (same day for large amounts, minimum ₹2 lakhs)
-
-**Payment Notes:**
-- Payment must come from KYC-verified bank account
-- UPI payments: settled immediately
-- NEFT/RTGS: settlement by T+1
-
-### Step 6: Payment Confirmation (T+1)
-- Payment received and reconciled by operations team
-- Investor receives email + SMS confirmation
-- Investment appears as "Pending Allotment" in portfolio
-
-### Step 7: Allotment Confirmation (T+2 for NCDs)
-- Allotment completed based on subscription and availability
-- Allotment advice sent to investor email
-- Investment status changes to "Active" in portfolio
-- Demat account credit initiated (if demat mode)
-
-### Step 8: Certificate Issued (T+3)
-- Digital investment certificate generated
-- Certificate downloadable from portfolio section
-- Physical certificate mailed if requested (7–10 business days)
-
-### Step 9: Coupon Schedule Visible in Dashboard
-- Full coupon schedule visible in portfolio
-- Calendar view of upcoming payment dates
-- Email reminders sent 3 days before each coupon date
+### 4. Build Investor Trust
+- Jiraaf will act as a distributor of Yield X reports. It is important to maintain the same opinion as the RA.
+- Yield X will maintain the repository of RA data.
+- SEBI-registered RA license number displayed on all reports and disclosures for credibility.
 
 ---
 
-## Failed Payment Handling
+## Boundaries & Compliance
 
-**Auto-Refund Process:**
-1. Payment failure detected within 2 hours
-2. Investor notified via email + SMS immediately
-3. Failed payment appears in "Transaction History" as failed
-4. Auto-refund initiated within same business day
-5. Refund credited to source bank account within **3 business days**
-
-**If refund not received in 3 business days:**
-- Contact: payments@jiraaf.com
-- Provide: Transaction ID, amount, date
-- Resolution within 2 business days of complaint
+- **RA ≠ Advisor**: An RA license allows publishing general research and recommendations.
+  - Recommendations can be at the opportunity level.
+  - Recommendations cannot be at an individual investor level.
+  - Model portfolios can be created but must not name specific securities and should show only basic allocation.
+- For personalized investment advice (tailored portfolios, risk profiling), a Registered Investment Advisor (RIA) license is additionally required.
+- **Disclosure rules**: Every report must disclose conflicts of interest (details TBD).
+- Disclaimers must be displayed stating reports are powered by Yield X entity.
 
 ---
 
-## Minimum Investment Amounts
+## Where It Fits on the Platform
 
-| Bond Type | Minimum Investment |
-|-----------|-------------------|
-| NCDs | ₹10,000 |
-| Commercial Paper | ₹5,00,000 |
-| Invoice Discounting | ₹25,000 |
-| Market-Linked Debentures | ₹1,00,000 |
+### Opportunity Listing Page
+- Denote deals that have an RA report.
+- Filter deals by RA report availability.
+
+### Opportunity Details Screen
+- Insights, recommendations, comparisons from the analysis.
+- PDF download of the RA report.
+
+### Dedicated RA Section / Landing Page
+- Top Bonds section.
+- Listing of all RA papers.
+- PDF download.
+
+### Notifications / Nudges
+- Alerts like "Research desk update: Rising yields make 2Y corporate bonds attractive."
+- Smart target group-based nudges.
 
 ---
 
-## Investment Limits (SEBI Regulations)
+## Assumptions
 
-- Individual investors: No upper limit (subject to issuer cap)
-- NRI investors: As per FEMA guidelines
-- Institutional investors: As per applicable regulations
+- Not every live deal necessarily has an RA report.
+- RA report can be tagged to any ISIN that is live on the platform.
+  - Fresh issuance: 15–20 days to create an RA report.
+  - Existing borrower: 1–2 days for the business team to generate a report.
+- RA recommendation can change over time:
+  - Always show the latest recommendation.
+  - Maintain versioning history in the system.
+- RA license is applied under the Yield X entity.
+- Disclaimers must state reports are powered by Yield X.
 
 ---
 
-## Contacts
+## Tentative Full Scope (Website & Mobile App — Jiraaf)
 
-| Issue | Contact |
-|-------|---------|
-| Payment issues | payments@jiraaf.com |
-| Allotment queries | operations@jiraaf.com |
-| Certificate issues | demat@jiraaf.com |
-| KYC issues | kyc@jiraaf.com |
-| Slack | #investment-ops |
+### Dedicated RA Landing Page
+- Listing of all RA papers with categories:
+  - Sectorial Analysis (to confirm)
+  - Subsector Analysis (to confirm)
+  - Issuer Analysis
+  - All Papers
+- PDF download for each paper.
+- Option to invest directly from listing (for live deals).
+- Option for investors to show interest in an RA paper for a particular ISIN.
+
+### Opportunity Listing
+- Identifier showing RA report available.
+- Add RA as a filter.
+- Option for investors to show interest in a new RA paper.
+
+### Opportunity Details
+- Recommendation with score.
+- RA summary (highlights; exact content to be agreed upon).
+- PDF download.
+
+### Nudges
+- Alerts for addition of new RA papers.
+- Individual ISIN-related recommendation-based nudges.
+
+### Research-Driven Insights
+- Risk grades, credit ratings, duration analysis, interest rate sensitivity.
+- Comparison charts with research-backed commentary.
+
+### Market & Sectoral Analysis
+- Periodic macroeconomic insights.
+
+### RA on Home Page (Mobile)
+
+### Additional Features
+- Creation of Model Portfolios.
+- Diversification of portfolios.
+- Sector mapping to existing opportunities (show subsectors).
+- FAQ section.
+
+---
+
+## Tentative Phase 1 Scope
+
+1. **Landing Page**
+   - Listing page of all RA papers.
+   - One-pager for each paper.
+   - Download paper (PDF).
+
+2. **Opportunity Listing**
+   - Identification of deals that have RA papers.
+
+3. **Opportunity Details**
+   - Recommendation with score.
+   - Summary of why we recommend (opinion).
+   - Insights.
+
+4. **RA One-Pager for a Given ISIN**
+   - RA one-pager summary.
+   - Download of full paper.
+
+### Phase 1 Prerequisites
+- Opportunity Revamp on Web (in progress).
+- Header Menu Revamp.
+- Sector Renaming / Data Migration (pending).
+
+---
+
+## Admin Capabilities
+
+### Upload a Research Paper
+- Search ISIN using CBONDS to fetch borrower name and security name.
+- If ISIN not on CBONDS: manually enter ISIN, borrower name, and security name.
+- Set Report Published Date (no validation required).
+- Select recommendation.
+- Tag live ISIN (single RA paper can be tagged to multiple listings of the same ISIN).
+- Sector selection (search dropdown).
+- PDF upload (after appending data).
+- Option to add new report:
+  - Upload logo.
+  - Excel upload (data parsed and displayed on UI).
+- Publish flow: Publish to admin users first → then Publish to all investors.
+
+### Manage RA Listings
+- List all RA papers with active status:
+  - Draft
+  - Live
+  - Archived
+- Edit RA paper details:
+  - Upload new PDF.
+  - Upload new Excel (to be parsed).
+- Archive an RA paper.
+
+### Impact Areas of Admin Actions
+- Research listing on UI.
+- Opportunity details on UI.
 `,
   },
   {
     id: 'sample-4',
-    title: 'HR Policy FAQ',
+    title: 'Leave Policy — Jiraaf',
     type: 'HR Policy',
-    filename: 'hr-policy-faq.md',
-    uploadedAt: '2024-02-01T09:00:00.000Z',
-    preview: 'Comprehensive HR policies for Jiraaf employees covering leave, payroll, onboarding, and employee support.',
-    content: `# Jiraaf HR Policy FAQ
-
-## Leave Policy
-
-### Casual Leave (CL)
-- **Entitlement:** 10 days per calendar year
-- **Accrual:** 10 days credited on January 1st
-- **Usage:** Minimum half-day, maximum 3 consecutive days
-- **Application:** Minimum 2 days prior notice in HR portal
-- **Carry Forward:** Not allowed; lapses on December 31st
-
-### Sick Leave (SL)
-- **Entitlement:** 12 days per calendar year
-- **Accrual:** 12 days credited on January 1st
-- **Medical Certificate:** Required for sick leave exceeding **3 consecutive days**
-- **Usage:** Can be taken without prior notice; inform reporting manager same day
-- **Carry Forward:** Unused sick leave lapses; not encashable
-
-### Earned Leave (EL) / Privilege Leave
-- **Entitlement:** 15 days per calendar year
-- **Accrual:** 1.25 days per month
-- **Carry Forward:** Up to **10 days** can be carried forward to next year
-- **Application:** Minimum 7 days prior notice for > 3 days; 3 days for shorter leaves
-- **Encashment:** Allowed at time of separation (up to 30 days cumulative)
-
-### Other Leave Types
-| Leave Type | Days | Notes |
-|-----------|------|-------|
-| Maternity Leave | 26 weeks | As per Maternity Benefit Act |
-| Paternity Leave | 10 days | Within 3 months of child's birth |
-| Bereavement Leave | 3 days | Immediate family; additional CL can be applied |
-| Marriage Leave | 3 days | Once during employment |
+    filename: 'leave-policy-jiraaf.md',
+    uploadedAt: '2025-12-01T11:00:00.000Z',
+    preview: 'Complete leave policy for Jiraaf employees covering Privilege Leave, Sick Leave, Casual Leave, Maternity, Paternity, Bereavement, and Public Holidays.',
+    content: `# Leave Policy — Jiraaf
 
 ---
 
-## Payroll
+## Privilege Leave (PL) / Earned Leave
 
-### Salary Processing
-- **Processing Date:** 25th of every month
-- **Credit Date:** By **28th of every month** (may vary for bank holidays)
-- **Payslip:** Available on HR portal by 26th
-
-### Salary Delay
-- If salary not credited by 28th: Email hr@jiraaf.com with subject "Salary Credit Issue – [Month] – [Employee ID]"
-- Resolution within 1 business day
-- Slack channel: **#payroll-queries**
-
-### Components
-| Component | Description |
-|-----------|-------------|
-| Basic | 40% of CTC |
-| HRA | 20% of Basic |
-| Special Allowance | Variable component |
-| PF | 12% of Basic (employee + employer) |
-| Gratuity | As per Gratuity Act |
-
-### TDS & Tax
-- Form 16 issued by June 15th each year
-- Investment declarations due by April 30th (provisional) and February 28th (final)
-- Tax queries: finance@jiraaf.com
+- All employees with a year of service are entitled to **18 working days** of Privilege Leave per year.
+- Minimum **1 day** and maximum **10 days** continuous leaves can be availed as PL.
+- Any leave more than 3 days is considered under Privilege Leave. Reasons can vary: vacation, long sickness, family illness, marriage, etc.
+- At the end of each calendar year, any PL in excess of **45 days** will lapse.
+- Employees joining later in the year receive a pro-rated leave balance.
+- Intervening public holidays and weekends are not counted as leave.
+- Accumulated PL, up to a maximum of **30 days**, can be encashed at the time of exit from the organisation at the rate of the Basic salary component, at the discretion of the manager.
+- A skip-level manager's approval is required if applied leaves exceed defined limits.
+- We encourage all employees to avail their Privilege Leave for leisure and wellbeing.
 
 ---
 
-## Onboarding
+## Sick Leave (SL)
 
-### Day 1 — IT Setup
-- Laptop/workstation issued
-- Email account activated
-- Slack workspace access
-- Required software installed
-- Access to HR portal, project management tools
-
-### Day 2–3 — Product Training
-- Product walkthrough by Product team
-- Platform demo (Jiraaf app + altGraaf)
-- Introduction to key documents in Vault
-- Compliance and regulatory briefing
-
-### Week 2 — Buddy Assignment
-- Buddy (peer employee) assigned by HR
-- 30-day check-in scheduled with HR
-- Department-specific onboarding with team lead
-- Goal setting session with manager
-
-### Probation Period
-- **Duration:** 6 months
-- **Review:** At 3 months and 6 months
-- **Confirmation:** Letter issued within 1 week of successful completion
+- **6 days** per calendar year.
+- Minimum **0.5 day**, maximum **3 days** at a time.
+- New joiners are eligible on a pro-rata basis.
+- A doctor's certificate must be submitted to HR if more than 3 days of SL are availed.
+- No carry forward — unused SL lapses at end of the calendar year.
+- Sick leaves are fully paid.
+- Cannot be combined with PL.
 
 ---
 
-## Employee Support & Contacts
+## Casual Leave (CL)
 
-| Query | Contact |
-|-------|---------|
-| General HR | hr@jiraaf.com |
-| Payroll issues | hr@jiraaf.com (subject: Payroll) |
-| Leave queries | hr@jiraaf.com or #hr-queries |
-| IT issues | it-support@jiraaf.com or #it-help |
-| Benefits | benefits@jiraaf.com |
-| Grievances | grievances@jiraaf.com (confidential) |
-
-**Slack Channels:**
-- **#hr-queries** — General HR questions (answered within 4 business hours)
-- **#payroll-queries** — Salary and payroll related
-- **#it-help** — IT support and access issues
-- **#new-joiners** — For newly joined employees
+- **6 days** per calendar year.
+- Granted for unforeseen situations requiring 1–2 days off (e.g., unanticipated family calls, child's school).
+- Minimum **0.5 day**, maximum **3 days** at a time.
+- New joiners are eligible on a pro-rata basis based on Date of Joining.
+- No carry forward — unused CL lapses at end of the calendar year.
+- Cannot be combined with PL.
 
 ---
 
-## Work From Home (WFH) Policy
-- **Eligibility:** All employees after probation completion
-- **Frequency:** Up to 2 days per week (as per role, manager discretion)
-- **Application:** Via HR portal with manager approval
-- **Mandatory Office Days:** Tuesday and Thursday (all-hands days)
+## Public Holidays
+
+- Public holidays are published by the State Government in line with Central Government guidelines.
+- All employees are eligible for **10 mandatory holidays** and **2 optional holidays** from the published list.
+- The HR department publishes the list of public holidays at the beginning of every year.
 
 ---
 
-## Performance Review Cycle
-- **Mid-Year Review:** July–August
-- **Annual Review:** January–February
-- **Rating Scale:** 1–5 (5 being exceptional)
-- **Increment Effective Date:** April 1st
+## Maternity Leave (ML)
+
+- Awarded to female employees who are bearing a child or have suffered a miscarriage.
+- Eligible as per the **Maternity Benefit Act**.
+- Maximum entitlement: **26 weeks (182 days)**, of which not more than **8 weeks (56 days)** shall precede the expected date of delivery.
+- Weekly offs and holidays falling during this period are counted as part of leave.
+- In case of **miscarriage**: 45 days of paid leave.
+- In case of **adoption** (child aged < 3 months): 84 days of leave.
+- The valid policy document is available under the employee's document window in Keka.
+
+---
+
+## Paternity Leave
+
+- **7 days** of paternity leave for male employees to spend time with their newborn.
+- Can be availed a maximum of **two times** in an employee's tenure (first two children only).
+
+---
+
+## Bereavement Leave
+
+- All employees are eligible for bereavement leave.
+- **5 days** of paid leave in case of loss of an immediate family member.
+
+---
+
+## Loss of Pay (LOP)
+
+- Any absence without intimation to the reporting manager, or leaves exceeding the leave balance, will be treated as **Loss of Pay (LOP)** and result in salary deduction.
+- Repetitive and intentional LOP will lead to disciplinary action against the employee.
+
+---
+
+## General Notes
+
+- Medical documents must be submitted to HR for any health-related leaves exceeding 3 days.
+- Leave balances and policies are managed in **Keka** (HR system).
 `,
   },
   {
     id: 'sample-5',
-    title: 'Team Directory & Escalation Matrix',
-    type: 'Reference',
-    filename: 'team-directory-escalation.md',
-    uploadedAt: '2024-02-05T10:00:00.000Z',
-    preview: 'Quick reference for Jiraaf team contacts, escalation paths, and Slack channels for all departments.',
-    content: `# Team Directory & Escalation Matrix
-
-## Quick Reference Escalation Matrix
-
-| Issue Type | First Contact | Team | Slack Channel | Escalation (If Unresolved 24h) |
-|-----------|--------------|------|--------------|-------------------------------|
-| Tech bugs / Platform issues | it-support@jiraaf.com | Engineering | #tech-bugs | CTO (cto@jiraaf.com) |
-| Compliance / Regulatory | compliance@jiraaf.com | Compliance | #compliance | Chief Compliance Officer |
-| Customer payment issues | payments@jiraaf.com | Operations | #payment-ops | Head of Operations |
-| Relationship Manager support | rm-support@jiraaf.com | Sales/BD | #rm-support | Head of Sales |
-| Product queries / Feature requests | product@jiraaf.com | Product | #product-feedback | CPO |
-| Database access / Data requests | data@jiraaf.com | Engineering | #data-requests | CTO |
-| KYC issues | kyc@jiraaf.com | Compliance/KYC | #kyc-support | KYC Lead |
-| Legal queries / Contract review | legal@jiraaf.com | Legal | #legal-queries | General Counsel |
-| Marketing / Brand | marketing@jiraaf.com | Marketing | #marketing | Head of Marketing |
-| Finance / Invoices | finance@jiraaf.com | Finance | #finance-queries | CFO |
-| HR / People | hr@jiraaf.com | HR | #hr-queries | CHRO |
-| Investor relations | ir@jiraaf.com | IR | #investor-relations | CEO |
+    title: 'Employee Milestone Moments Policy',
+    type: 'HR Policy',
+    filename: 'employee-milestone-moments.md',
+    uploadedAt: '2025-12-01T12:00:00.000Z',
+    preview: 'Policy for recognizing employee life milestones — marriage and newborn — with a gift voucher of INR 5000.',
+    content: `# Employee Milestone Moments Policy
 
 ---
 
-## Department Heads
+## 1. Introduction
 
-| Department | Head | Email | Phone (Internal) |
-|-----------|------|-------|-----------------|
-| Technology | CTO | cto@jiraaf.com | Ext. 101 |
-| Product | CPO | cpo@jiraaf.com | Ext. 102 |
-| Compliance | CCO | compliance-head@jiraaf.com | Ext. 103 |
-| Finance | CFO | cfo@jiraaf.com | Ext. 104 |
-| Legal | General Counsel | legal-head@jiraaf.com | Ext. 105 |
-| Sales & BD | Head of Sales | sales-head@jiraaf.com | Ext. 106 |
-| Operations | Head of Operations | ops-head@jiraaf.com | Ext. 107 |
-| HR & People | CHRO | hr-head@jiraaf.com | Ext. 108 |
-| Marketing | Head of Marketing | mkt-head@jiraaf.com | Ext. 109 |
+The "Employee Milestone Moments" policy recognizes and celebrates significant life events of employees. It aims to foster a culture of support and appreciation by acknowledging important personal milestones.
 
 ---
 
-## Key Slack Channels
+## 2. Scope
 
-| Channel | Purpose |
-|---------|---------|
-| #general | Company-wide announcements |
-| #engineering | Engineering team discussions |
-| #product | Product updates and discussions |
-| #tech-bugs | Reporting and tracking bugs |
-| #compliance | Compliance discussions |
-| #kyc-support | KYC team support |
-| #payment-ops | Payment operations |
-| #rm-support | RM team coordination |
-| #hr-queries | HR questions (answered in 4h) |
-| #new-joiners | New employee community |
-| #it-help | IT support |
-| #data-requests | Database and data access |
-| #legal-queries | Legal team queries |
-| #finance-queries | Finance and invoice queries |
+Applies to all employees of AI Growth Pvt Ltd who meet the criteria below. Covers two life events: **marriage** and **birth of a child**.
 
 ---
 
-## Process Owners
+## 3. Eligibility Criteria
 
-| Process | Owner | Contact |
-|---------|-------|---------|
-| NCD Onboarding | BD Lead | bd@jiraaf.com |
-| Investor KYC | KYC Lead | kyc@jiraaf.com |
-| Investment Operations | Ops Lead | operations@jiraaf.com |
-| Platform Releases | Tech Lead | releases@jiraaf.com |
-| Regulatory Filings | Compliance Lead | compliance@jiraaf.com |
-| Customer Support | CS Lead | support@jiraaf.com |
+- **Newly Married Employees**: Employees who get married during their tenure at the organisation.
+- **Employees with a Newborn Child**: Employees who have a child born during their tenure at the organisation.
 
 ---
 
-## Emergency Contacts
+## 4. Policy Details
 
-For urgent issues outside business hours:
-- **Tech Outage:** oncall-tech@jiraaf.com (monitored 24/7)
-- **Compliance Emergency:** oncall-compliance@jiraaf.com
-- **Customer Escalation:** oncall-support@jiraaf.com
+- Eligible employees receive a **gift voucher worth INR 5,000**.
+- The voucher can be used at selected partner outlets or as specified by the organisation.
 
-**Business Hours:** Monday–Friday, 9:00 AM – 7:00 PM IST
+---
+
+## 5. Terms and Conditions
+
+- This benefit is available **only once per employee per life event**.
+- The voucher is **non-transferable** and cannot be exchanged for cash.
+- The organisation reserves the right to amend or discontinue this policy at any time.
+
+---
+
+## 6. Amendments
+
+The organisation may review and update this policy periodically to reflect changes in organisational goals or external conditions.
+`,
+  },
+  {
+    id: 'sample-6',
+    title: 'Public Holidays 2025 — Jiraaf',
+    type: 'HR Policy',
+    filename: 'public-holidays-2025.md',
+    uploadedAt: '2025-12-01T13:00:00.000Z',
+    preview: 'List of mandatory and optional public holidays for Jiraaf employees in 2025.',
+    content: `# Public Holidays 2025 — Jiraaf
+
+Employees are eligible for **10 mandatory holidays** and **2 optional holidays** from the list below. Optional leaves are marked accordingly.
+
+---
+
+## Mandatory Holidays
+
+| Date | Day | Holiday |
+|------|-----|---------|
+| Jan 1 | Thursday | New Year's Day |
+| Jan 26 | Monday | Republic Day |
+| Mar 20 | Friday | Id-ul-Fitr |
+| May 1 | Friday | Labour Day |
+| Aug 28 | Friday | Raksha Bandhan |
+| Sep 14 | Monday | Ganesh Chaturthi |
+| Oct 2 | Friday | Gandhi Jayanti |
+| Oct 20 | Tuesday | Dussehra / Mahanavami / Ayudhapooja |
+| Nov 9 | Monday | Diwali / Govardhan Pooja |
+| Dec 25 | Friday | Christmas |
+
+---
+
+## Optional Holidays (choose 2)
+
+| Date | Day | Holiday |
+|------|-----|---------|
+| Jan 15 | Thursday | Pongal / Makar Sankranti |
+| Mar 4 | Wednesday | Holi |
+| Apr 3 | Friday | Good Friday |
+| May 27 | Wednesday | Id-ul-Zuha (Bakrid) |
+| Jun 26 | Friday | Muharram |
+| Sep 4 | Friday | Janmashtami |
+| Oct 29 | Thursday | Karva Chauth |
+| Nov 24 | Tuesday | Guru Nanak's Birthday |
 `,
   },
 ]

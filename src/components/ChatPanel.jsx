@@ -27,6 +27,7 @@ function VaultDoorIcon({ size = 24, className = '' }) {
 import MessageBubble from './MessageBubble.jsx'
 import InputBar from './InputBar.jsx'
 import SuggestionChips from './SuggestionChips.jsx'
+import jiraafLogo from './jiraaf-logo.png'
 
 export default function ChatPanel({ messages, isLoading, onSendMessage, onSearchWeb, onClearChat }) {
   const bottomRef = useRef(null)
@@ -51,15 +52,18 @@ export default function ChatPanel({ messages, isLoading, onSendMessage, onSearch
           </div>
         </div>
 
-        {messages.length > 0 && (
-          <button
-            onClick={onClearChat}
-            className="flex items-center gap-1.5 text-xs text-white/40 hover:text-white/70 transition-colors px-2 py-1 rounded"
-            title="Clear chat"
-          >
-            <Trash2 size={13} /> Clear
-          </button>
-        )}
+        <div className="flex items-center gap-3">
+          {messages.length > 0 && (
+            <button
+              onClick={onClearChat}
+              className="flex items-center gap-1.5 text-xs text-white/40 hover:text-white/70 transition-colors px-2 py-1 rounded"
+              title="Clear chat"
+            >
+              <Trash2 size={13} /> Clear
+            </button>
+          )}
+          <img src={jiraafLogo} alt="Jiraaf" className="h-6 object-contain" />
+        </div>
       </div>
 
       {/* Messages area */}

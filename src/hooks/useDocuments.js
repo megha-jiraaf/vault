@@ -10,7 +10,6 @@ export function useDocuments() {
   useEffect(() => {
     const stored = getDocs()
     if (stored.length === 0) {
-      // Seed with sample docs on first load
       saveDocs(sampleDocs)
       setDocuments(sampleDocs)
     } else {

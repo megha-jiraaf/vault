@@ -1,0 +1,221 @@
+Build a ReactJS MVP called "Vault" — an internal AI assistant for Jiraaf employees.
+
+## Project Overview
+Vault is a personal AI assistant that helps Jiraaf employees navigate day-to-day tasks:
+product knowledge, HR queries, codebase/database questions, customer issue resolution
+for RMs, KYC and investment flows across altGraaf and Jiraaf platforms, issuer onboarding
+processes, and more.
+
+---
+
+## Tech Stack
+- ReactJS (Vite)
+- TailwindCSS for styling
+- React Router for navigation
+- Anthropic Claude API (claude-sonnet-4-20250514) via fetch directly from the client
+- react-markdown for rendering AI responses
+- lucide-react for icons
+- xlsx npm package for Excel file parsing
+- Vercel-ready (include vercel.json)
+
+NO backend. NO Express server. All document storage is handled via localStorage.
+API calls are made directly from the React client to the Anthropic API.
+
+---
+
+## Brand & Design
+Name: Vault
+Caption: Jiraaf Internal Knowledge
+Logo: A vault/shield icon
+
+Color Palette (use these exactly):
+- Primary Blue: #003975
+- Accent Gold: #FFA400
+- Muted Slate: #676E8B
+- Background: #F4F6FA
+- Dark Sidebar: #0A1628
+- White: #FFFFFF
+- Card background: #FFFFFF with subtle shadow
+- Active/selected state: #003975 with white text
+- AI message bubble: white card with thin left border in #FFA400
+- User message bubble: #003975 background, white text
+
+Design Style: Clean modern SaaS — inspired by Perplexity, Linear, Notion.
+Spacious, minimal, trustworthy. NOT a typical chatbot UI.
+
+Typography: Use Inter font (Google Fonts)
+
+Make it mobile responsive
+
+---
+
+## Layout: Two-Panel Workspace
+
+### Left Panel (60% width) — Conversation Area
+- Top: Vault logo + name + caption in sidebar-style header
+- Main area: Chat conversation thread
+  - User messages: right-aligned, #003975 bg, white text, rounded bubble
+  - AI messages: left-aligned, white card, thin left border in #FFA400, with:
+    - Structured markdown rendering (headings, bullets, bold)
+    - A "Sources used" section at the bottom of each AI reply showing which uploaded
+      docs were referenced (show doc title + type as small chips in #FFA400)
+- Bottom: Fixed input bar
+  - Placeholder: "Ask anything about Jiraaf, products, onboarding, HR, or features..."
+  - Send button in #003975
+  - Attach document icon (paperclip) that opens file upload
+
+### Right Panel (40% width) — Knowledge Sources
+- Header: "Knowledge Sources" with a count badge
+- Dynamically updates after each AI response to show relevant docs
+- Each source = a clickable card showing:
+  - Document title
+  - Type badge (SOP, HR Policy, Product Spec, Onboarding Guide, Release Note, etc.)
+  - Short preview snippet (first 100 chars of content)
+  - File size and upload date
+- Clicking a card opens a slide-over modal showing full document preview
+- Empty state: "Ask a question to see relevant sources appear here"
+- Persistent "All Documents" section below showing every uploaded doc
+- Upload button at top of right panel: "+ Add Document"
+
+---
+
+## Core Features
+
+### 1. Chat with AI
+- Use Anthropic API: POST to https://api.anthropic.com/v1/messages
+- Model: claude-sonnet-4-20250514
+- Build the system prompt dynamically by injecting all documents stored in
+  localStorage into the system prompt as a knowledge base
+- AI behaviour:
+  - Prioritize answering from the knowledge base first
+  - If found: answer with structured markdown + cite source documents as chips
+  - If NOT found in knowledge base: respond with
+    "I couldn't find this in Jiraaf's knowledge base."
+    and render two action buttons below the message:
+      1. "🌐 Search the Web" — re-sends the query to Claude API with web search enabled:
+            tools: [{ type: "web_search_20250305", name: "web_search" }]
+         Render the response with a "🌐 Web Result" badge so users know it came
+         from outside the knowledge base.
+      2. "📩 Reach out to the team" — shows a static nudge:
+         "Try reaching out to the relevant team. Check the Team Directory doc for contacts."
+- AI should always cite which documents it used at the end of each knowledge-base
+  response in a structured `sources` section
+
+### 2. Document Upload & Storage (localStorage only — no backend)
+- Upload via the "+ Add Document" button in the right panel or via paperclip in chat input
+- Accepted formats: .txt, .md, .pdf (read as text using FileReader), .docx (basic text
+  extraction), .xlsx and .xls (parse using the xlsx npm package — extract all sheets,
+  convert each sheet to a markdown-style table with headers and rows, concatenate all
+  sheets with the sheet name as a heading)
+- On upload: extract the full text content client-side, then save to localStorage as:
+  { id, title, type, filename, uploadedAt, preview (first 100 chars), content (full text) }
+- On app load: read all documents from localStorage and inject into AI context
+- Show upload progress indicator
+- Allow document deletion from the right panel
+
+### 3. Pre-loaded Sample Documents
+On first load (when localStorage is empty), seed localStorage with these 5 sample
+documents with realistic Jiraaf content:
+
+1. NCD Issuer Onboarding SOP
+   - Full step-by-step onboarding process across 5 stages
+   - Timelines per stage (Day 1-2, Day 3-7, etc.)
+   - What happens if a document is missing at submission
+   - Total end-to-end timeline
+
+2. Investor KYC Flow — altGraaf & Jiraaf
+   - KYC steps for Individual, HNI, and NRI investors
+   - Platform-specific differences between altGraaf and Jiraaf
+   - Re-KYC process and timelines
+
+3. Investment Flow Guide
+   - How bond investment works end to end on the Jiraaf platform
+   - Payment flow, allotment, and post-investment steps
+
+4. HR Policy FAQ
+   - Leave policy (casual, sick, earned)
+   - Payroll dates
+   - Onboarding process for new joiners
+   - Who to contact for HR queries
+
+5. Team Directory & Escalation Matrix
+   - Which team or person to contact for: tech issues, compliance questions,
+     customer payment problems, RM support, product queries, database access
+   - Format as a clear table with Role | Team | Contact channel
+
+### 4. Suggested Questions
+Show 4 suggestion chips on empty chat state:
+- "What documents does an issuer need for NCD listing?"
+- "How does KYC work for NRI investors on altGraaf?"
+- "Who do I contact for a customer payment issue?"
+- "What is the end-to-end issuer onboarding timeline?"
+
+---
+
+## File Structure
+```
+vault/
+├── src/
+│   ├── components/
+│   │   ├── ChatPanel.jsx
+│   │   ├── MessageBubble.jsx
+│   │   ├── InputBar.jsx
+│   │   ├── KnowledgePanel.jsx
+│   │   ├── DocumentCard.jsx
+│   │   ├── DocumentPreviewModal.jsx
+│   │   └── SuggestionChips.jsx
+│   ├── hooks/
+│   │   ├── useChat.js
+│   │   └── useDocuments.js
+│   ├── utils/
+│   │   ├── fileParser.js       # handles txt, md, pdf, docx, xlsx parsing
+│   │   ├── localStorage.js     # read/write/delete documents from localStorage
+│   │   └── sampleDocs.js       # pre-loaded seed documents
+│   ├── App.jsx
+│   └── main.jsx
+├── index.html
+├── vite.config.js
+├── tailwind.config.js
+├── vercel.json
+├── package.json
+└── README.md
+```
+
+---
+
+## Environment Variable
+The Anthropic API key must be read from:
+  import.meta.env.VITE_ANTHROPIC_API_KEY
+
+Add a .env.example file with:
+  VITE_ANTHROPIC_API_KEY=your_api_key_here
+
+---
+
+## Vercel Setup
+Include a vercel.json configured for a pure static Vite React deployment:
+- Build command: npm run build
+- Output directory: dist
+- No serverless functions needed
+
+---
+
+## Additional UX Details
+- Smooth scroll to latest message
+- "Vault is thinking..." loading state with animated gold dots while AI responds
+- Right panel source cards animate in when a new AI response arrives
+- Mobile responsive: on small screens show only chat panel; right panel accessible
+  via a toggle button
+- Empty chat state shows Vault logo centered with caption and suggestion chips
+- Toast notification on successful document upload
+- Keyboard shortcut: Enter to send, Shift+Enter for new line
+
+---
+
+## README
+Include a clear README with:
+- How to run locally (npm install, add VITE_ANTHROPIC_API_KEY to .env, npm run dev)
+- How to add documents via the UI
+- How to deploy to Vercel (add VITE_ANTHROPIC_API_KEY in Vercel environment variables)
+- Note: documents are stored in browser localStorage — clearing browser data will
+  reset the knowledge base
